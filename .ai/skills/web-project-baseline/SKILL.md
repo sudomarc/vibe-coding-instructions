@@ -236,7 +236,7 @@ Inspect relevant controls, including links, calls to action, navigation, forms, 
 
 Hard rules:
 
-- Do not ship buttons with empty handlers, placeholder destinations such as `href="#" `, inert controls styled as active, fake form endpoints, or interactions that only change their appearance.
+- Do not ship buttons with empty handlers, placeholder destinations such as `href="#"`, inert controls styled as active, fake form endpoints, or interactions that only change their appearance.
 - A success message must follow a confirmed successful operation. Do not report a save, payment, upload, message, booking or account change as complete before the authoritative operation confirms it.
 - Do not present hardcoded sample data, fabricated statistics, fake testimonials, placeholder customer logos or simulated activity as live production data. Fixtures belong in tests or an explicitly labelled demo environment.
 - If an integration is not configured or unavailable, state that accurately and provide a safe fallback. Do not imply that installation, credentials or a visible UI prove the integration is active.
