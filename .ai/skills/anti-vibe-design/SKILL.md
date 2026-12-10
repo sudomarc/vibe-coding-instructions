@@ -9,6 +9,48 @@ Use this as a heuristic against interfaces that look assembled from familiar AI/
 
 The patterns below are not forbidden. The rule is context, restraint, consistency and a product-specific reason instead of default trend selection.
 
+
+
+## Detection is not attribution
+
+This skill evaluates the quality of the observable interface, not the author's development method.
+
+- AI-assisted development is not inherently low quality; manually written work can also be generic, incomplete or unsafe.
+- Never claim that a product was vibe-coded from its palette, font, component library, framework, SPA architecture, copy style or visual resemblance alone.
+- Treat repeated UI/copy patterns as **probabilistic design signals**, not proof of AI authorship.
+- An explicit builder badge, builder-hosted domain, provider-specific runtime or metadata may establish an association with that platform. It does not establish who authored the code, how much was generated, whether the product is insecure, or whether it is production-ready.
+- Do not use AI-text detectors or stylistic punctuation as authorship evidence. An em dash, a common font, Lucide, Tailwind, shadcn/ui, React, Vite or a client-rendered shell is not a defect by itself.
+- Report concrete product, usability, accessibility, consistency or trust defects separately from any hypothesis about provenance.
+
+Use these labels in reviews when attribution is relevant: **direct platform evidence**, **probabilistic pattern**, **observed quality defect**, and **unverified hypothesis**.
+
+## Additional recurring patterns to inspect
+
+These patterns supplement the catalog above. They are prompts for inspection, not a ban list.
+
+### Composition and visual defaults
+
+- The same three-card feature row repeated across unrelated sections, followed by a conventional three-tier pricing grid with an arbitrarily highlighted middle plan.
+- Rounded corners, pill buttons, badges, shadows and hover transforms applied almost universally without a hierarchy or component-specific reason.
+- Purple/blue gradients, neon accents, blurred glow-orbs, dotted backgrounds, grain/noise overlays and sparkle icons stacked into one visual identity without a product rationale.
+- Identical entrance animations, fade-ins or horizontal hover shifts applied to nearly every section or control.
+- Generic stock imagery, random avatars or decorative illustrations used where real product screenshots, domain-specific imagery, data or examples would communicate more.
+
+### Copy, claims and product proof
+
+- Product-agnostic claims that could be pasted onto almost any SaaS, agency or startup site.
+- Repeated slogan formulas, uniform sentence rhythm or generic feature prose that says little about the user's actual task.
+- Testimonial blocks, customer logos, usage numbers, certifications or case studies without a verifiable source. Treat unsupported claims as a content-integrity defect, not merely an AI-style cue.
+- A product page that promises capabilities but provides no concrete workflow, example, screenshot or demonstration. Missing proof alone does not establish AI authorship; it is a credibility and decision-support gap when proof is important to the product.
+
+### Interaction presentation
+
+- Decorative controls that look interactive but have no meaningful state or action.
+- Identical hover/press behavior applied everywhere, even when controls have different roles.
+- Motion that adds activity but does not communicate state, hierarchy, causality or feedback.
+
+For every cue, record the actual route/component and its consequence. Do not count the same visual pattern multiple times merely because it appears in several cards on one page.
+
 ## Patterns to inspect
 
 ### Visual styling

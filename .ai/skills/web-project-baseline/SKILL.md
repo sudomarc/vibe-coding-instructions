@@ -219,6 +219,33 @@ Ne jamais placer des données sensibles de formulaire dans localStorage, Indexed
 
 Pour un hébergeur statique, vérifier que le service de formulaires est réellement ACTIVE en production. Un attribut HTML seul ne prouve pas l'activation.
 
+## Functional integrity and no-fake-feature gate
+
+Treat every visible interactive affordance as a product contract, not as decoration.
+
+For each changed or newly introduced primary interaction, record:
+
+- **Trigger:** the control and user action.
+- **Expected outcome:** the observable result and any state transition.
+- **Authority:** required authentication, authorization and server-side validation.
+- **Data/integration:** the real source of truth or external service involved.
+- **Failure behavior:** loading, empty, error, retry, cancellation or fallback states that apply.
+- **Verification:** the end-to-end scenario and evidence that confirms the behavior.
+
+Inspect relevant controls, including links, calls to action, navigation, forms, search, filters, sorting, tabs, dialogs, toggles, pagination, uploads, authentication and payment flows.
+
+Hard rules:
+
+- Do not ship buttons with empty handlers, placeholder destinations such as `href="#"`, inert controls styled as active, fake form endpoints, or interactions that only change their appearance.
+- A success message must follow a confirmed successful operation. Do not report a save, payment, upload, message, booking or account change as complete before the authoritative operation confirms it.
+- Do not present hardcoded sample data, fabricated statistics, fake testimonials, placeholder customer logos or simulated activity as live production data. Fixtures belong in tests or an explicitly labelled demo environment.
+- If an integration is not configured or unavailable, state that accurately and provide a safe fallback. Do not imply that installation, credentials or a visible UI prove the integration is active.
+- Enforce important validation and permissions on the server or trusted boundary; client-side checks are for usability, not authorization.
+- If a feature is not implemented, remove its active affordance or label its status clearly. Never disguise a roadmap item as an operational capability.
+- Keep the scope proportional: static content does not need an artificial interaction inventory, and non-applicable capabilities must remain NOT APPLICABLE rather than being added to satisfy a checklist.
+
+Verify primary user journeys end to end, then test relevant failure and recovery paths. Record expected versus observed behavior. A rendered page, successful build or clickable-looking button is not evidence that the underlying operation works.
+
 ## Cookies, stockage et consentement
 
 Toujours faire l'inventaire avant l'implémentation.
